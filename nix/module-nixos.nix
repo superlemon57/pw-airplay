@@ -3,7 +3,7 @@ self:
 
 let
   cfg = config.services.pw-airplay;
-  owntone-airplay = self.packages.${pkgs.system}.owntone-airplay;
+  owntone-airplay = self.packages.${pkgs.stdenv.hostPlatform.system}.owntone-airplay;
 in {
   options.services.pw-airplay = {
     enable = lib.mkEnableOption ''

@@ -3,8 +3,8 @@ self:
 
 let
   cfg = config.services.pw-airplay;
-  pw-airplayd = self.packages.${pkgs.system}.pw-airplayd;
-  owntone-airplay = self.packages.${pkgs.system}.owntone-airplay;
+  pw-airplayd = self.packages.${pkgs.stdenv.hostPlatform.system}.pw-airplayd;
+  owntone-airplay = self.packages.${pkgs.stdenv.hostPlatform.system}.owntone-airplay;
 
   boolStr = b: if b then "true" else "false";
 
