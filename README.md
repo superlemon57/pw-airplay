@@ -68,7 +68,7 @@ systemctl --user start pw-airplay
 ```
 
 `install.sh` checks the build dependencies first and prints the command to
-install the missing ones on Fedora. On other distributions, the same
+install the missing ones on Fedora or Arch. On other distributions, the same
 libraries are needed: the list of pkg-config names is in `install.sh`.
 
 On Debian 13, OwnTone's own (unpatched) code can fail to build: its

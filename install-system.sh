@@ -29,6 +29,8 @@ systemctl enable --now airptpd.service
 if command -v firewall-cmd >/dev/null && firewall-cmd --state >/dev/null 2>&1; then
 	firewall-cmd --permanent --add-service=ptp
 	firewall-cmd --reload
+elif command -v ufw >/dev/null && LC_ALL=C ufw status 2>/dev/null | grep -q '^Status: active'; then
+	ufw allow 319,320/udp comment 'pw-airplay PTP'
 fi
 
 systemctl --no-pager --lines=0 status airptpd.service

@@ -53,6 +53,15 @@ check_deps() {
 		    pipewire-devel systemd-devel
 		(with RPM Fusion's ffmpeg, use ffmpeg-devel instead of ffmpeg-free-devel)
 		EOF
+	elif command -v pacman >/dev/null 2>&1; then
+		cat >&2 <<-EOF
+
+		On Arch Linux, install them with:
+		  sudo pacman -S --needed git gcc make pkgconf autoconf automake libtool gettext \\
+		    gperf bison flex zlib confuse curl libsodium libxml2 sqlite libevent \\
+		    json-c libplist ffmpeg gnutls libwebsockets avahi alsa-lib libgcrypt \\
+		    libunistring libpipewire systemd-libs
+		EOF
 	fi
 	exit 1
 }

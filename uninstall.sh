@@ -20,6 +20,8 @@ for arg in "$@"; do
 		if command -v firewall-cmd >/dev/null && firewall-cmd --state >/dev/null 2>&1; then
 			firewall-cmd --quiet --permanent --remove-service=ptp || true
 			firewall-cmd --quiet --reload
+		elif command -v ufw >/dev/null && LC_ALL=C ufw status 2>/dev/null | grep -q '^Status: active'; then
+			ufw delete allow 319,320/udp >/dev/null 2>&1 || true
 		fi
 		echo "System part removed."
 		exit 0
