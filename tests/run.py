@@ -228,6 +228,10 @@ def run(env, args):
     sel = wait_for(lambda: calls("PUT", "/api/outputs/set"), 5)
     check("outputs selected on playback", bool(sel) and sel[-1][2] == {"outputs": ["testa"]},
           str(sel[-1][2]) if sel else "no call")
+    # Claiming the speaker must keep its volume, not push the sink's initial
+    # default (100%) after the sink has only mirrored the speaker's volume.
+    vol = wait_for(lambda: [c for c in calls("PUT", "/api/outputs/testa") if c[2] == {"volume": 40}], 5)
+    check("claim keeps speaker volume", bool(vol), str(calls("PUT", "/api/outputs/testa")))
     wait_for(lambda: stats()["state"] == "play", 5)
     time.sleep(1)
     s0 = stats()
