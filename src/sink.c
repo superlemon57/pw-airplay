@@ -498,8 +498,13 @@ void sink_set_device_volume(struct sink *sink, int pct)
 		return;
 	}
 
-	/* Mark as already sent, so on_props_changed doesn't echo it back */
+	/* Mark as already sent, so on_props_changed doesn't echo it back.
+	 * Also keep our own copy in sync: setting the stream control does not
+	 * come back as a Props parameter change, so without this a sink that
+	 * has only ever mirrored the speaker's volume would still report the
+	 * initial 100% when claim_speakers() sends its volume to the speaker. */
 	sink->sent_pct = pct;
+	sink->volume = pct_to_volume(pct);
 	for (int i = 0; i < ENGINE_CHANNELS; i++)
 		vols[i] = pct_to_volume(pct);
 	pw_stream_set_control(sink->stream, SPA_PROP_channelVolumes, ENGINE_CHANNELS, vols, 0);
